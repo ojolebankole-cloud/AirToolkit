@@ -52,7 +52,7 @@ public static class PdfAdvancedService
         if(!File.Exists(input))throw new FileNotFoundException("Choose an existing PDF.",input);
         ValidateOutput(output,new[]{input});
         var original=new FileInfo(input).Length;
-        using(var doc=PdfReader.Open(input,PdfDocumentOpenMode.Import))
+        using(var doc=PdfReader.Open(input,PdfDocumentOpenMode.Modify))
         {
             token.ThrowIfCancellationRequested();
             // PDFsharp safely rewrites the PDF object structure and content streams. It does not
