@@ -1,0 +1,78 @@
+name: Build and test AirToolkit for Windows
+
+"on":
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'src/**'
+      - 'tests/**'
+      - 'AirToolkit.sln'
+      - '.github/workflows/**'
+      - 'README.md'
+  pull_request:
+    branches: [ main, master ]
+    paths:
+      - 'src/**'
+      - 'tests/**'
+      - 'AirToolkit.sln'
+      - '.github/workflows/**'
+      - 'README.md'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: airtoolkit-windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-test-publish:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Install .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Show SDK information
+        run: dotnet --info
+
+      - name: Restore solution
+        run: dotnet restore AirToolkit.sln
+
+      - name: Build solution (Release)
+        run: dotnet build AirToolkit.sln --configuration Release --no-restore --verbosity minimal
+
+      - name: Run automated tests
+        run: dotnet test tests/AirToolkit.Tests/AirToolkit.Tests.csproj --configuration Release --no-build --logger "trx;LogFileName=airtoolkit-tests.trx" --results-directory TestResults --verbosity minimal
+
+      - name: Publish self-contained Windows x64 application
+        run: dotnet publish src/AirToolkit/AirToolkit.csproj --configuration Release --runtime win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true --output publish
+
+      - name: Package Windows application
+        shell: pwsh
+        run: |
+          if (-not (Test-Path publish/AirToolkit.exe)) { throw 'Published AirToolkit.exe was not found.' }
+          Compress-Archive -Path publish/* -DestinationPath AirToolkit-Windows-x64.zip -Force
+
+      - name: Upload Windows application artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AirToolkit-Windows-x64-v0.9.0
+          path: AirToolkit-Windows-x64.zip
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload automated test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: AirToolkit-Test-Results
+          path: TestResults/**/*.trx
+          if-no-files-found: ignore
+          retention-days: 14

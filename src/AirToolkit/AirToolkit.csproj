@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <DocnetRuntime>win-x64</DocnetRuntime>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>AirToolkit</AssemblyName>
+    <RootNamespace>AirToolkit</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Resources\Brand\airtoolkit.ico</ApplicationIcon>
+    <Version>0.9.0</Version>
+    <AssemblyVersion>0.9.0.0</AssemblyVersion>
+    <FileVersion>0.9.0.0</FileVersion>
+    <Product>AirToolkit</Product>
+    <Description>Private, offline PDF tools for Windows.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="PDFsharp-WPF" Version="6.2.4" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.0" />
+    <PackageReference Include="Docnet.Core" Version="2.6.0" />
+    <PackageReference Include="LottieSharp" Version="2.4.3" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Brand\airtoolkit-logo.png" />
+    <Resource Include="Resources\Brand\airtoolkit.ico" />
+    <Resource Include="Resources\Lottie\*.json" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,194 @@
+<Window x:Class="AirToolkit.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:lottie="clr-namespace:LottieSharp.WPF;assembly=LottieSharp"
+        Title="AirToolkit" Height="850" Width="1420"
+        MinHeight="690" MinWidth="980"
+        WindowStartupLocation="CenterScreen"
+        Background="#EAF1F9"
+        Icon="pack://application:,,,/Resources/Brand/airtoolkit.ico"
+        SizeChanged="Window_SizeChanged">
+    <Border Margin="16" Background="#F7F9FC" CornerRadius="24" BorderBrush="#FFFFFF" BorderThickness="2">
+        <Border.Effect><DropShadowEffect BlurRadius="24" ShadowDepth="5" Opacity=".10" Color="#607B9C"/></Border.Effect>
+        <Grid x:Name="AppLayout">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="208"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition x:Name="RightRailColumn" Width="270"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Sidebar -->
+            <Border Grid.Column="0" Background="#FBFCFE" CornerRadius="22,0,0,22"
+                    BorderBrush="#E8EEF5" BorderThickness="0,0,1,0">
+                <Grid Margin="18,20,15,18">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Image Source="Resources/Brand/airtoolkit-logo.png" Width="48" Height="48" Stretch="Uniform"/>
+                            <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="AirToolkit" FontSize="18" FontWeight="Bold" Foreground="#18243A"/>
+                                <TextBlock Text="PDF workspace" FontSize="10" Foreground="#8A96A8" Margin="0,2,0,0"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <Border Height="1" Background="#EDF1F6" Margin="0,20,0,0"/>
+                    </StackPanel>
+
+                    <ScrollViewer Grid.Row="1" Margin="0,27,0,0" VerticalScrollBarVisibility="Auto"><StackPanel>
+                        <TextBlock Text="WORKSPACE" FontSize="9" FontWeight="Bold" Foreground="#9AA6B6" Margin="11,0,0,9"/>
+                        <Button x:Name="HomeNav" Style="{StaticResource NavButton}" Command="{Binding NavigateDashboardCommand}" Background="#EAF1FF" Foreground="#2864E8">
+                            <StackPanel Orientation="Horizontal"><TextBlock Text="⌂" FontSize="19" Width="31"/><TextBlock Text="Dashboard" VerticalAlignment="Center"/></StackPanel>
+                        </Button>
+                        <Button x:Name="MergeNav" Style="{StaticResource NavButton}" Command="{Binding NavigateMergeCommand}">
+                            <StackPanel Orientation="Horizontal"><TextBlock Text="▤" FontSize="17" Width="31"/><TextBlock Text="Merge PDFs" VerticalAlignment="Center"/></StackPanel>
+                        </Button>
+                        <Button x:Name="SplitNav" Style="{StaticResource NavButton}" Command="{Binding NavigateSplitCommand}">
+                            <StackPanel Orientation="Horizontal"><TextBlock Text="✂" FontSize="17" Width="31"/><TextBlock Text="Split PDF" VerticalAlignment="Center"/></StackPanel>
+                        </Button>
+                        <Button x:Name="ImagesNav" Style="{StaticResource NavButton}" Command="{Binding NavigateImagesCommand}">
+                            <StackPanel Orientation="Horizontal"><TextBlock Text="▧" FontSize="17" Width="31"/><TextBlock Text="Images to PDF" VerticalAlignment="Center"/></StackPanel>
+                        </Button>
+                        <Button x:Name="InspectorNav" Style="{StaticResource NavButton}" Command="{Binding NavigateInspectorCommand}">
+                            <StackPanel Orientation="Horizontal"><TextBlock Text="ⓘ" FontSize="17" Width="31"/><TextBlock Text="PDF Inspector" VerticalAlignment="Center"/></StackPanel>
+                        </Button>
+                        <Button x:Name="BatchNav" Style="{StaticResource NavButton}" Command="{Binding NavigateBatchCommand}">
+                            <StackPanel Orientation="Horizontal"><TextBlock Text="▦" FontSize="17" Width="31"/><TextBlock Text="Batch Centre" VerticalAlignment="Center"/></StackPanel>
+                        </Button>
+                        <Button x:Name="SmartPackNav" Style="{StaticResource NavButton}" Command="{Binding NavigateSmartPackCommand}">
+                            <StackPanel Orientation="Horizontal"><TextBlock Text="▣" FontSize="17" Width="31"/><TextBlock Text="Smart Document Pack" VerticalAlignment="Center"/></StackPanel>
+                        </Button>
+                        <Button x:Name="CompressionNav" Style="{StaticResource NavButton}" Command="{Binding NavigateCompressionCommand}">
+                            <StackPanel Orientation="Horizontal"><TextBlock Text="⇩" FontSize="17" Width="31"/><TextBlock Text="PDF Compression" VerticalAlignment="Center"/></StackPanel>
+                        </Button>
+                        <Button x:Name="NumberingNav" Style="{StaticResource NavButton}" Command="{Binding NavigateNumberingCommand}">
+                            <StackPanel Orientation="Horizontal"><TextBlock Text="#" FontSize="17" Width="31"/><TextBlock Text="Page Numbering" VerticalAlignment="Center"/></StackPanel>
+                        </Button>
+                        <TextBlock Text="PREFERENCES" FontSize="9" FontWeight="Bold" Foreground="#9AA6B6" Margin="11,25,0,9"/>
+                        <Button x:Name="SettingsNav" Style="{StaticResource NavButton}" Command="{Binding NavigateSettingsCommand}">
+                            <StackPanel Orientation="Horizontal"><TextBlock Text="⚙" FontSize="17" Width="31"/><TextBlock Text="Settings" VerticalAlignment="Center"/></StackPanel>
+                        </Button>
+                    </StackPanel></ScrollViewer>
+
+                    <StackPanel Grid.Row="3">
+                        <Border Background="#EEF4FF" CornerRadius="13" Padding="12">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="●" Foreground="#2EBD85" FontSize="10" VerticalAlignment="Center"/>
+                                    <TextBlock Text="  PRIVATE BY DESIGN" FontWeight="Bold" Foreground="#2456C5" FontSize="9" VerticalAlignment="Center"/>
+                                </StackPanel>
+                                <TextBlock Text="Your documents stay on this device. No account or cloud upload." TextWrapping="Wrap" Foreground="#71809A" FontSize="9" Margin="0,6,0,0"/>
+                            </StackPanel>
+                        </Border>
+                        <TextBlock Text="AirToolkit  •  v0.8.0" Foreground="#A0AABB" FontSize="9" Margin="4,14,0,0"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Main workspace -->
+            <Grid Grid.Column="1" Margin="25,22,22,20">
+                <Grid.RowDefinitions><RowDefinition Height="52"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                <Grid>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock x:Name="PageHeading" Text="Dashboard" Style="{StaticResource PageTitle}"/>
+                        <TextBlock x:Name="PageSubtitle" Text="Your everyday PDF workspace" FontSize="10" Foreground="#929EAF" Margin="1,3,0,0"/>
+                    </StackPanel>
+                    <Border HorizontalAlignment="Right" VerticalAlignment="Center" Background="White"
+                            CornerRadius="11" Padding="11,4" Width="218" BorderBrush="#E9EEF5" BorderThickness="1">
+                        <DockPanel LastChildFill="True">
+                            <TextBlock Text="⌕" Foreground="#9AA6B6" FontSize="20" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                            <TextBox x:Name="SearchBox" BorderThickness="0" Background="Transparent" FontSize="11"
+                                     VerticalContentAlignment="Center" ToolTip="Search tools and recent files"
+                                     TextChanged="SearchBox_TextChanged"/>
+                        </DockPanel>
+                    </Border>
+                </Grid>
+                <ContentControl x:Name="WorkspaceHost" Grid.Row="1" Margin="0,17,0,0"/>
+                <Border x:Name="ToastHost" Grid.Row="1" HorizontalAlignment="Right" VerticalAlignment="Top"
+                        Margin="0,12,12,0" Padding="13,10" CornerRadius="11" Background="#173B32"
+                        Visibility="Collapsed" Opacity="0" IsHitTestVisible="False" Panel.ZIndex="20">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock x:Name="ToastGlyph" Text="✓" Foreground="#8BE0BE" FontSize="13" FontWeight="Bold" Margin="0,0,8,0"/>
+                        <TextBlock x:Name="ToastMessage" Text="Done" Foreground="White" FontSize="10" FontWeight="SemiBold"
+                                   VerticalAlignment="Center" MaxWidth="300" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Recent activity rail -->
+            <Border x:Name="RightRail" Grid.Column="2" Background="#FBFCFE" CornerRadius="0,22,22,0"
+                    BorderBrush="#E8EEF5" BorderThickness="1,0,0,0">
+                <Grid Margin="17,23,16,18">
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                    <StackPanel>
+                        <DockPanel>
+                            <TextBlock Text="Recent activity" FontSize="15" FontWeight="Bold" Foreground="#18243A"/>
+                            <TextBlock Text="●" Foreground="#2EBD85" FontSize="9" DockPanel.Dock="Right" VerticalAlignment="Center"/>
+                        </DockPanel>
+                        <TextBlock Text="Your latest PDF tasks" FontSize="10" Foreground="#929EAF" Margin="0,5,0,15"/>
+                    </StackPanel>
+                    <Grid Grid.Row="1">
+                        <ListBox x:Name="RecentList" Background="Transparent" BorderThickness="0"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled" MouseDoubleClick="RecentList_MouseDoubleClick">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="White" CornerRadius="11" Padding="10" Margin="0,0,0,8"
+                                            BorderBrush="#EDF1F6" BorderThickness="1">
+                                        <Border.ContextMenu>
+                                            <ContextMenu DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
+                                                <MenuItem Header="Open output" Click="OpenRecent_Click"/>
+                                                <MenuItem Header="Show in File Explorer" Click="ShowRecentFolder_Click"/>
+                                            </ContextMenu>
+                                        </Border.ContextMenu>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="34"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                            <Border Width="29" Height="32" CornerRadius="8" Background="#EEF2FF">
+                                                <TextBlock Text="PDF" FontSize="8" FontWeight="Bold" Foreground="#536ED2" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+                                            <StackPanel Grid.Column="1" Margin="8,0,0,0" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding FileName}" FontSize="10" FontWeight="SemiBold" Foreground="#344054" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="{Binding Action}" FontSize="9" Foreground="#8793A5" Margin="0,3,0,0"/>
+                                                <TextBlock Text="{Binding TimeLabel}" FontSize="8" Foreground="#A8B1BE" Margin="0,3,0,0"/>
+                                                <TextBlock Text="{Binding Result}" FontSize="8" Margin="0,3,0,0" ToolTip="{Binding ErrorMessage}">
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock">
+                                                            <Setter Property="Foreground" Value="#6D8A78"/>
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding Result}" Value="Failed"><Setter Property="Foreground" Value="#C2414B"/></DataTrigger>
+                                                                <DataTrigger Binding="{Binding Result}" Value="Cancelled"><Setter Property="Foreground" Value="#B7791F"/></DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                        <Border x:Name="RecentEmptyState" Background="#F5F8FD" CornerRadius="14" Padding="14"
+                                HorizontalAlignment="Stretch" VerticalAlignment="Center">
+                            <StackPanel HorizontalAlignment="Center">
+                                <lottie:LottieAnimationView Width="100" Height="100" AutoPlay="True" RepeatCount="-1"
+                                    ResourcePath="pack://application:,,,/Resources/Lottie/document.json"/>
+                                <TextBlock Text="Nothing here yet" FontSize="12" FontWeight="SemiBold" Foreground="#344054" HorizontalAlignment="Center" Margin="0,5,0,3"/>
+                                <TextBlock Text="Your completed PDF tasks will appear here." FontSize="9" Foreground="#929EAF"
+                                           TextAlignment="Center" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                    <Border Grid.Row="2" Background="#EAF3FF" CornerRadius="13" Padding="13" Margin="0,13,0,0">
+                        <StackPanel>
+                            <TextBlock Text="A little reminder" FontSize="11" FontWeight="Bold" Foreground="#2456C5"/>
+                            <TextBlock Text="AirToolkit works locally. Your documents are not uploaded to a server." TextWrapping="Wrap"
+                                       FontSize="9" Foreground="#71809A" Margin="0,6,0,0"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

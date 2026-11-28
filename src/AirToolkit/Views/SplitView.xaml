@@ -1,0 +1,94 @@
+<UserControl x:Class="AirToolkit.Views.SplitView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources><BooleanToVisibilityConverter x:Key="BoolToVisibility"/></UserControl.Resources>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <TextBlock Text="Organise and split your PDF" Style="{StaticResource ToolHeader}"/>
+            <Border Style="{StaticResource CardBorder}">
+                <StackPanel>
+                    <DockPanel Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="Source document" Style="{StaticResource SectionTitle}"/>
+                            <TextBlock Text="Choose a PDF to inspect and organise its pages." FontSize="10" Foreground="#929EAF" Margin="0,4,0,0"/>
+                        </StackPanel>
+                        <Button x:Name="BrowseButton" Content="Browse PDF" Style="{StaticResource SecondaryButton}" DockPanel.Dock="Right" Command="{Binding BrowseCommand}"/>
+                    </DockPanel>
+                    <Border Background="#F5F8FE" BorderBrush="#DCE6F5" BorderThickness="1" CornerRadius="12" Padding="13">
+                        <DockPanel>
+                            <Border Width="38" Height="42" CornerRadius="9" Background="#E8EEFF"><TextBlock Text="PDF" FontSize="9" FontWeight="Bold" Foreground="#526FD0" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                            <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                                <TextBlock x:Name="FileNameText" Text="{Binding FileNameText}" FontSize="11" FontWeight="SemiBold" Foreground="#344054"/>
+                                <TextBlock x:Name="PageCountText" Text="{Binding PageCountText}" FontSize="9" Foreground="#929EAF" Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+
+                    <TextBlock Text="Choose a splitting mode" Style="{StaticResource SectionTitle}" Margin="0,20,0,8"/>
+                    <ComboBox x:Name="ModeBox" SelectedIndex="{Binding Mode, Mode=TwoWay}" Padding="9" SelectionChanged="Mode_SelectionChanged">
+                        <ComboBoxItem Content="Extract selected pages into one PDF"/>
+                        <ComboBoxItem Content="Split every page into its own PDF"/>
+                        <ComboBoxItem Content="Split by custom page ranges"/>
+                    </ComboBox>
+
+                    <StackPanel x:Name="SelectionPanel" Margin="0,14,0,0">
+                        <DockPanel Margin="0,0,0,8">
+                            <TextBlock Text="Visual page organiser" Style="{StaticResource SectionTitle}"/>
+                            <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                                <Button Content="Select all" Command="{Binding SelectAllCommand}" Style="{StaticResource SecondaryButton}" Padding="8,4" Margin="0,0,6,0"/>
+                                <Button Content="Clear" Command="{Binding ClearSelectionCommand}" Style="{StaticResource SecondaryButton}" Padding="8,4"/>
+                            </StackPanel>
+                        </DockPanel>
+                        <TextBlock Text="Select pages, rotate them, or change their order before extraction. Thumbnails are rendered locally. For performance, the first 160 pages are previewed; remaining pages stay available as numbered tiles." FontSize="9" Foreground="#929EAF" TextWrapping="Wrap" Margin="0,0,0,9"/>
+                        <ListBox x:Name="PagesList" ItemsSource="{Binding Pages}" BorderThickness="0" Background="Transparent" MaxHeight="260" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                            <ListBox.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ListBox.ItemsPanel>
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Width="112" Margin="3" Padding="8" CornerRadius="10" BorderThickness="1" BorderBrush="#E2E8F2" Background="White">
+                                        <StackPanel>
+                                            <Border Height="70" Background="#F1F5FC" CornerRadius="6" ClipToBounds="True">
+                                                <Grid>
+                                                    <Image Source="{Binding Thumbnail}" Stretch="Uniform" Margin="2" RenderTransformOrigin="0.5,0.5"><Image.RenderTransform><RotateTransform Angle="{Binding Rotation}"/></Image.RenderTransform></Image>
+                                                    <TextBlock Text="▤" FontSize="20" Foreground="#7B91B7" HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0.35"/>
+                                                </Grid>
+                                            </Border>
+                                            <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}" Checked="PageSelectionChanged" Unchecked="PageSelectionChanged" FontSize="10" Margin="0,6,0,4">
+                                                <CheckBox.Content><TextBlock Text="{Binding PageLabel}" FontWeight="SemiBold" Foreground="#344054"/></CheckBox.Content>
+                                            </CheckBox>
+                                            <TextBlock Text="{Binding RotationLabel}" FontSize="8" Foreground="#8997AC" HorizontalAlignment="Center"/>
+                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,5,0,0">
+                                                <Button Content="↶" Tag="{Binding}" Command="{Binding DataContext.RotateCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" Padding="5,1" Margin="1" ToolTip="Rotate 90°"/>
+                                                <Button Content="↑" Tag="{Binding}" Command="{Binding DataContext.MoveUpCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" Padding="5,1" Margin="1" ToolTip="Move earlier"/>
+                                                <Button Content="↓" Tag="{Binding}" Command="{Binding DataContext.MoveDownCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" Padding="5,1" Margin="1" ToolTip="Move later"/>
+                                                <Button Content="×" Tag="{Binding}" Command="{Binding DataContext.RemoveCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" Padding="5,1" Margin="1" ToolTip="Remove from selection"/>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                        <TextBlock x:Name="SelectedCountText" Text="{Binding SelectedCountText}" FontSize="9" Foreground="#667085" Margin="0,7,0,0"/>
+                    </StackPanel>
+
+                    <StackPanel x:Name="RangesPanel" Visibility="Collapsed" Margin="0,14,0,0">
+                        <TextBlock Text="Page ranges (one output PDF per line)" Style="{StaticResource SectionTitle}" Margin="0,0,0,7"/>
+                        <TextBox x:Name="RangesBox" Text="{Binding RangesText, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True" MinHeight="90" Padding="10" VerticalScrollBarVisibility="Auto" TextWrapping="Wrap"/>
+                        <TextBlock Text="Example: 1-5 creates part 1; 6-10 creates part 2. Ranges must not overlap." FontSize="9" Foreground="#929EAF" Margin="0,6,0,0"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,18,0,0">
+                        <Button Content="Choose output folder" Style="{StaticResource SecondaryButton}" Command="{Binding ChooseFolderCommand}" Margin="0,0,8,0"/>
+                        <Button x:Name="RunButton" IsEnabled="{Binding CanRun}" Content="Create PDFs  →" Style="{StaticResource PrimaryButton}" Command="{Binding RunCommand}"/>
+                        <Button x:Name="CancelButton" IsEnabled="{Binding CanCancel}" Content="Cancel" Style="{StaticResource SecondaryButton}" Command="{Binding CancelCommand}" Margin="8,0,0,0"/>
+                    </StackPanel>
+                    <ProgressBar x:Name="WorkProgress" Visibility="{Binding IsBusyWorkflow, Converter={StaticResource BoolToVisibility}}" Value="{Binding ProgressPercent}" Height="6" Margin="0,14,0,0" Minimum="0" Maximum="100"/>
+                    <TextBlock x:Name="StatusText" Text="{Binding Status}" FontSize="10" Foreground="#748196" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
+                        <Button Content="Open output" Command="{Binding OpenOutputCommand}" Style="{StaticResource SecondaryButton}" x:Name="OpenOutputButton" IsEnabled="{Binding HasOutput}" Margin="0,0,6,0"/>
+                        <Button Content="Open folder" Command="{Binding OpenFolderCommand}" Style="{StaticResource SecondaryButton}" x:Name="OpenFolderButton" IsEnabled="{Binding HasOutput}"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
