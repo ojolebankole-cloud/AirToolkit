@@ -29,4 +29,7 @@
     <Resource Include="Resources\Brand\airtoolkit.ico" />
     <Resource Include="Resources\Lottie\*.json" />
   </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="Tests/**/*.cs" />
+  </ItemGroup>
 </Project>
