@@ -20,4 +20,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\AirToolkit\AirToolkit.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="2.1.14" />
+  </ItemGroup>
 </Project>

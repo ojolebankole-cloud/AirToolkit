@@ -12,7 +12,7 @@ public sealed class MergeViewModel : ScreenViewModel
     private int _completedPages, _totalPages;
     private bool _isBusy;
     public ObservableCollection<PdfFileItem> Files { get; } = new();
-    public string Status { get=>_status; private set=>Set(ref _status,value); }
+    public new string Status { get=>_status; private set=>Set(ref _status,value); }
     public string TotalPagesText { get=>_totalPagesText; private set=>Set(ref _totalPagesText,value); }
     public string CountText=>$"{Files.Count} document(s)";
     public int CompletedPages { get=>_completedPages; private set { if(Set(ref _completedPages,value))OnPropertyChanged(nameof(ProgressPercent)); } }

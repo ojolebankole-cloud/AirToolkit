@@ -12,7 +12,7 @@ public sealed class ImagesToPdfViewModel : ScreenViewModel
     private int _pageSize,_orientation,_fit,_margin=1,_quality=1,_completed,_total;
     private bool _busy;private ImageFileItem? _selectedImage;
     public ObservableCollection<ImageFileItem> Images{get;}=new();
-    public string Status{get=>_status;private set=>Set(ref _status,value);}
+    public new string Status{get=>_status;private set=>Set(ref _status,value);}
     public string CountText=>$"{Images.Count} image(s)";
     public ImageFileItem? SelectedImage{get=>_selectedImage;set{if(Set(ref _selectedImage,value))OnPropertyChanged(nameof(PreviewCaption));}}
     public string PreviewCaption=>SelectedImage is null?"Add an image to preview the page layout.":$"{SelectedImage.Name} • {SelectedImage.Dimensions} • {SelectedImage.Rotation}° rotation";

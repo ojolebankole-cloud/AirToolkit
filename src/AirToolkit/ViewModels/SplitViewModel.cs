@@ -13,7 +13,7 @@ public sealed class SplitViewModel : ScreenViewModel
     public ObservableCollection<PageTile> Pages{get;}=new();
     public string FileNameText{get=>_fileNameText;private set=>Set(ref _fileNameText,value);}
     public string PageCountText{get=>_pageCountText;private set=>Set(ref _pageCountText,value);}
-    public string Status{get=>_status;private set=>Set(ref _status,value);}
+    public new string Status{get=>_status;private set=>Set(ref _status,value);}
     public string OutputDirectory{get=>_outputDirectory;private set=>Set(ref _outputDirectory,value);}
     public string RangesText{get=>_rangesText;set=>Set(ref _rangesText,value);}
     public int Mode{get=>_mode;set{if(Set(ref _mode,value))OnPropertyChanged(nameof(IsSelectionMode));}}
@@ -39,7 +39,6 @@ public sealed class SplitViewModel : ScreenViewModel
     {
         _ui=ui;
         BrowseCommand=new(()=>_ = LoadPdfAsync(_ui.PickPdfFiles()?.FirstOrDefault()),()=>!IsBusyWorkflow);
-        LoadCommand=new(async _=>await LoadPdfAsync(_input));
         ChooseFolderCommand=new(ChooseFolder,()=>!IsBusyWorkflow);
         SelectAllCommand=new(()=>{foreach(var p in Pages)p.IsSelected=true;SelectionChanged();},()=>!IsBusyWorkflow);
         ClearSelectionCommand=new(()=>{foreach(var p in Pages)p.IsSelected=false;SelectionChanged();},()=>!IsBusyWorkflow);
